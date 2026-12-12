@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tradingbots</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tradingbots">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1a1a1a">
+<style>
+html,body{margin:0;height:100%;background:#1a1a1a;color:#fff;font-family:Arial,sans-serif}
+.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.card{background:#2d2d2d;border:1px solid #404040;border-radius:10px;padding:24px;width:100%;max-width:340px;box-sizing:border-box}
+.card h1{font-size:18px;margin:0 0 18px}
+.card label{display:block;font-size:13px;color:#ccc;margin-bottom:6px}
+.card input[type=password]{width:100%;box-sizing:border-box;padding:10px;border-radius:6px;border:1px solid #555;background:#1a1a1a;color:#fff;font-size:16px}
+.card .row{display:flex;align-items:center;gap:8px;margin:12px 0 16px}
+.card button{width:100%;padding:10px;border:0;border-radius:6px;background:#1e631e;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+.card button:disabled{opacity:.6;cursor:default}
+.err{color:#ff6666;font-size:13px;min-height:18px;margin-top:10px}
+#wait{color:#888;font-size:13px;text-align:center}
+[hidden]{display:none !important}
+</style></head><body>
+<div class="wrap">
+  <div id="wait">Déchiffrement…</div>
+  <form id="lock" class="card" hidden>
+    <h1>🔒 Tradingbots</h1>
+    <label for="pw">Phrase de passe</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="row"><input id="remember" type="checkbox" checked> Se souvenir sur cet appareil</label>
+    <button id="go" type="submit">Déverrouiller</button>
+    <div id="err" class="err" role="alert"></div>
+  </form>
+</div>
+<script>
+(function () {
+  var P = {"v": 1, "iter": 600000, "salt": "2gqt1mtWV2gsplrLjl0fSg==", "iv": "gR/OMo5cGlz0xmgc", "ct": "grs6UY8HTlgbIVF2xSycMaGn8vEX8EQI2cYxZ4QzoJo506HfdGYOnXJ/lHUar632w+VUfdJ6v3VzwMAVbHhhYtdzjzTluQjaYWanAPsOCgOx1mekdyfhuaxW9NP8mBPCev63Qa2XtYIIjROWpvDI8CKJvcswCcXWSXAJYC98klSpPg9LgQlkWQnO+k/8TFmP4FE2hz654wFcs7KfXhvurRRdD5VTTTnZcxKc3Fefg3WX1WzfXv6zmyxkq7ArOx9l0nkNA/NVam2DZzoLlNaEl+HHEuQyd6cWZiIaJzBsLgEyp6+nmWmKwC/uGq/eUgRCkySTBY4syHQqb5uQ+xuFBN/r9WthXJW7lVouP2fJ/c37lvHUIbM5Sk0x3u2qp2GjfMIg6YrVZyIRdYD4TksquL1SGQrczoVLb6SkNF6pTKh3II877YyLOg8nyg7vGUcMqUDnmTqJrg8rG3cKdPH1Tw12yoMjzj9bAZq58KnGjT9sRtsksa0XlI/va0aByxJVD+/64Ogkvt02QpUTTDwDvB1EpLUhoFn/6ldWO/8hfn75It9Rdyf2pnyMUqk2xCMlSITwz4RdZ5xdq7vS777+2zXe1u9259og8cN7+79tMcFkwByD7maWHtYAusNJbS7w5GgZkHHL0l4RIettsBfIcbZp6BMrhP5R67ugio5s8ANs9MnkCZFJptlN/6iS0QjdskFLxbLd68ms0u+ifEUCl2/8GG5sc4NFxRqsagGKSVCKjmWLGsoKMbo61mLqIMrNo2UqF4UsxLteFuwCxEi3Baf/rSrz5x/15Zejvf1zTuRD0fWhdeMAwu+S5MEGFEexEGOpd+rcn2YO4Bv1CYk0B+itjBgdR5gevqwuj8pzvw8ooijkjUaSJLUY3Hkc9MFJBX8McsHDtZo/6qAqzg39jzrH0YrTl+EVjXRHVG208IgZwtak8oABf2kKAu/+SXSZlcfGVXPJJsKWLCKNGR75RgJplp2Q/COvM8OhqI768HLvJLFjkt4tM/EyjQzkJi7WKijMCjHWIKStuTvc4VZq5JjGxaYY+Es95vg9rIOIPXp6UKMDImc/hrJajAFdrq2JvaDpO87GKFkINoTbKH5bDxqAZ0nLlPg0pUMaReiH+IQTj0LLoebip0yu1fgLNu8zfi+AJ8WfH41YbClpXfcRKxtA9ks0IPFMHKgdzgz4cw//2N14Mi4K5qFh5SMfjv04uafq/q4plK26M+Zofn+Gy6qEI8GEW+lHEwdFyFNOP0aj8XzbabeyMXDjjObb4V7nnmIBhYtjFHb1G9o3eH5FcF125DlqegAnQfTfZ3N1VkowsNCmwT53gKQWNKwJSE9lfqKYwv/P9c+nOUqFJmYXLghmvbhSC/XvfhnCg+uywH2/VqHOZvltWaeW0x/joLrNOv4+HzmEujHkiz2SBD7brOGUxPTLfxCJ9YSTW37QDV5xxIfTi4X1YcMM5uCuVGu0h94MufiPzyd17veYe06ShBDzVU7Q0sNJPq0iLFg1or412W+1WeIup4FKMrHINcCgjx/hkisIClCuFNa7CTM9e36Y/nVHaRhPQ7jzIRruV/MojqL1w26DkSuuOwCQhXtS5Ndq0/DaW8eVQv8Uvg=="};
+  var STORE = 'unified-scanner-key';
+  function el(id) { return document.getElementById(id); }
+  function b64d(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64e(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function stored() { try { return localStorage.getItem(STORE) || sessionStorage.getItem(STORE); } catch (e) { return null; } }
+  function forget() { try { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE); } catch (e) {} }
+  function keep(raw, remember) {
+    forget();
+    try { (remember ? localStorage : sessionStorage).setItem(STORE, b64e(raw)); } catch (e) {}
+  }
+  async function derive(pw) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.trim().normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+    var bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64d(P.salt), iterations: P.iter }, base, 256);
+    return new Uint8Array(bits);
+  }
+  async function decryptPage(raw) {
+    var key = await crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']);
+    var zipped = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(P.iv) }, key, b64d(P.ct));
+    var stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).text();
+  }
+  function show(html) { document.open(); document.write(html); document.close(); }
+  function ask(msg) {
+    el('wait').hidden = true;
+    el('lock').hidden = false;
+    el('err').textContent = msg || '';
+    el('pw').focus();
+  }
+  el('lock').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var go = el('go');
+    go.disabled = true;
+    go.textContent = 'Vérification…';
+    el('err').textContent = '';
+    var raw, html;
+    try {
+      raw = await derive(el('pw').value);
+      html = await decryptPage(raw);
+    } catch (e) {
+      go.disabled = false;
+      go.textContent = 'Déverrouiller';
+      el('err').textContent = 'Phrase de passe incorrecte.';
+      el('pw').select();
+      return;
+    }
+    keep(raw, el('remember').checked);
+    show(html);
+  });
+  (async function () {
+    if (!window.crypto || !crypto.subtle) { el('wait').textContent = 'Ouvre cette page en HTTPS pour la déchiffrer.'; return; }
+    if (typeof DecompressionStream === 'undefined') { el('wait').textContent = 'Navigateur trop ancien : mets-le à jour pour afficher le scanner.'; return; }
+    var s = stored();
+    if (s) {
+      try { show(await decryptPage(b64d(s))); return; }
+      catch (e) { forget(); ask('La phrase de passe a changé : saisis-la à nouveau.'); return; }
+    }
+    ask('');
+  })();
+})();
+</script>
+</body></html>
